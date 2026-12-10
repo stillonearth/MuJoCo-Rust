@@ -52,14 +52,14 @@ impl Simulation {
         let raw_vec = unsafe { (*mj_data).xpos };
 
         let raw_xpos: Vec<f64> =
-            extract_vector_float(raw_vec as *mut Local<f64>, 3, self.model.ngeom())
+            extract_vector_float(raw_vec as *mut Local<f64>, 3, self.model.nbody())
                 .iter()
                 .map(|e| e.to_f64())
                 .collect();
 
         let mut xpos: Vec<Vector3<f64>> = Vec::new();
 
-        for i in 0..self.model.ngeom() {
+        for i in 0..self.model.nbody() {
             let entry = Vector3::<f64>::new(
                 raw_xpos[i * 3],
                 raw_xpos[i * 3 + 1],
@@ -76,13 +76,13 @@ impl Simulation {
         let mj_data = self.state.ptr();
         let raw_vec = unsafe { (*mj_data).xquat };
         let raw_quat: Vec<f64> =
-            extract_vector_float(raw_vec as *mut Local<f64>, 4, self.model.ngeom())
+            extract_vector_float(raw_vec as *mut Local<f64>, 4, self.model.nbody())
                 .iter()
                 .map(|e| e.to_f64())
                 .collect();
         let mut xquat: Vec<Quaternion<f64>> = Vec::new();
 
-        for i in 0..self.model.ngeom() {
+        for i in 0..self.model.nbody() {
             let entry = Quaternion::<f64>::new(
                 raw_quat[i * 4],
                 raw_quat[i * 4 + 1],
